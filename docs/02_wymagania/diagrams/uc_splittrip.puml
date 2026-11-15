@@ -1,0 +1,49 @@
+@startuml uc-splittrip
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam actorStyle awesome
+
+actor "Uczestnik" as U
+actor "Organizator" as O
+actor "Usługa synchronizacji" as S <<system zewnętrzny>>
+
+O --|> U
+
+rectangle "SplitTrip" {
+  usecase "UC-01\nUtwórz wyjazd" as UC01
+  usecase "UC-02\nZaproś uczestników" as UC02
+  usecase "UC-03\nDołącz do wyjazdu" as UC03
+  usecase "UC-04\nDodaj wydatek" as UC04
+  usecase "UC-05\nPodziel wydatek nierówno" as UC05
+  usecase "UC-06\nEdytuj wydatek" as UC06
+  usecase "UC-07\nUsuń wydatek" as UC07
+  usecase "UC-08\nPrzeglądaj wydatki" as UC08
+  usecase "UC-09\nWyświetl salda" as UC09
+  usecase "UC-10\nWygeneruj plan rozliczeń" as UC10
+  usecase "UC-11\nZarejestruj spłatę" as UC11
+  usecase "UC-12\nUdostępnij podsumowanie" as UC12
+  usecase "UC-13\nZamknij wyjazd" as UC13
+  usecase "UC-14\nZsynchronizuj dane" as UC14
+}
+
+O --> UC01
+O --> UC02
+O --> UC13
+
+U --> UC03
+U --> UC04
+U --> UC06
+U --> UC07
+U --> UC08
+U --> UC09
+U --> UC10
+U --> UC11
+U --> UC14
+
+UC14 <-- S
+
+UC10 .> UC09 : <<include>>
+UC05 .> UC04 : <<extend>>
+UC12 .> UC10 : <<extend>>
+@enduml

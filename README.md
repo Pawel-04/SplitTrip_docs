@@ -20,3 +20,9 @@ Dokumentacja systemu **SplitTrip** (aplikacja na Androida do rozliczania wspóln
 2. [Funkcjonalności i aktorzy](docs/01_opis_systemu/02_funkcjonalnosci_i_aktorzy.md)
 3. [RFI](docs/01_opis_systemu/03_rfi.md)
 4. [RFP](docs/01_opis_systemu/04_rfp.md)
+
+**Spotkanie 2 – wymagania i przypadki użycia**
+1. [Wymagania FR i NFR](docs/02_wymagania/01_wymagania.md)
+2. [Diagram przypadków użycia](docs/02_wymagania/02_diagram_przypadkow_uzycia.md)
+3. [Scenariusze przypadków użycia](docs/02_wymagania/03_scenariusze.md)
+4. [Macierz śledzenia FR ↔ UC](docs/02_wymagania/04_macierz_sledzenia.md)
