@@ -31,3 +31,16 @@ Zamawiającym jest koło turystyczne studentów, które kilka razy w roku organi
 | Organizator wyjazdu | użytkownik, zamawiający w imieniu grupy | proste założenie wyjazdu i zaproszenie ludzi, kontrola nad zamknięciem rozliczeń |
 | Zarząd koła (zamawiający) | sponsor | brak kosztów licencji, brak reklam, aplikacja dostępna w sklepie Google Play |
 | Dostawca synchronizacji (Google: Nearby, Firebase) | system zewnętrzny | zgodność z regulaminem usług i limitami |
+
+## 5. Wstępny model pojęciowy
+
+Klasy kandydujące do diagramu klas (zaktualizowane na spotkaniu 3, zob. [analiza klas](../03_projekt/01_analiza_klas.md)):
+
+1. `Trip` (wyjazd)
+2. `Participant` (uczestnik)
+3. `Expense` (wydatek)
+4. `Share` (udział uczestnika w wydatku)
+5. `Payment` (spłata zarejestrowana przez uczestników)
+6. `LogEvent` (zdarzenie w dzienniku zmian, podstawa synchronizacji)
+7. `SettlementPlanner` (wyliczanie sald i planu rozliczeń)
+8. `NearbyTransport` (transport synchronizacji, realizuje interfejs `SyncTransport`)

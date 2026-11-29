@@ -1,0 +1,117 @@
+@startuml klasy-splittrip
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+hide empty members
+
+enum TripStatus {
+  OPEN
+  CLOSED
+}
+
+enum EventType {
+  TRIP_CREATED
+  PARTICIPANT_JOINED
+  EXPENSE_ADDED
+  EXPENSE_EDITED
+  EXPENSE_DELETED
+  PAYMENT_ADDED
+  TRIP_CLOSED
+}
+
+class Trip {
+  - id : String
+  - name : String
+  - currency : String
+  - startDate : LocalDate
+  - inviteCode : String
+  - status : TripStatus
+  + join(displayName : String) : Participant
+  + generateInviteCode() : String
+  + close() : void
+  + isClosed() : boolean
+}
+
+class Participant {
+  - id : String
+  - displayName : String
+  - isOrganizer : boolean
+}
+
+class Expense {
+  - id : String
+  - description : String
+  - amountCents : Long
+  - date : LocalDate
+  - deleted : boolean
+  + splitEqually(ids : List<String>) : List<Share>
+  + splitByAmounts(amounts : Map<String, Long>) : List<Share>
+  + splitByWeights(weights : Map<String, Int>) : List<Share>
+  + edit(description : String, amountCents : Long) : void
+  + markDeleted() : void
+}
+
+class Share {
+  - amountCents : Long
+}
+
+class Payment {
+  - id : String
+  - amountCents : Long
+  - date : LocalDate
+}
+
+class LogEvent {
+  - id : String
+  - deviceId : String
+  - timestamp : Long
+  - type : EventType
+  - payload : String
+  + apply(trip : Trip) : void
+}
+
+class SettlementPlanner {
+  + calculateBalances(trip : Trip) : Map<String, Long>
+  + planTransfers(balances : Map<String, Long>) : List<Transfer>
+  + formatSummary(trip : Trip, transfers : List<Transfer>) : String
+}
+
+class Transfer <<dataType>> {
+  + payerId : String
+  + recipientId : String
+  + amountCents : Long
+}
+
+interface SyncTransport {
+  + send(events : List<LogEvent>) : void
+  + receive() : List<LogEvent>
+}
+
+class NearbyTransport {
+  - endpointId : String
+  + send(events : List<LogEvent>) : void
+  + receive() : List<LogEvent>
+}
+
+Trip "1" *-- "1..*" Participant : ma uczestników
+Trip "1" *-- "0..*" Expense : zawiera
+Trip "1" *-- "0..*" Payment : zawiera
+Trip "1" *-- "0..*" LogEvent : zapisuje w dzienniku
+Expense "1" *-- "1..*" Share : dzieli się na
+Share "0..*" --> "1" Participant : obciąża
+Expense "0..*" --> "1" Participant : zapłacił
+Payment "0..*" --> "1" Participant : płacący
+Payment "0..*" --> "1" Participant : odbiorca
+Trip ..> TripStatus
+LogEvent ..> EventType
+
+SettlementPlanner ..> Trip : <<use>>
+SettlementPlanner ..> Transfer : <<create>>
+
+SyncTransport ..> LogEvent : <<use>>
+NearbyTransport ..|> SyncTransport
+
+note right of NearbyTransport
+  Wariant docelowy: FirestoreTransport
+  (drugi transport za tym samym interfejsem)
+end note
+@enduml

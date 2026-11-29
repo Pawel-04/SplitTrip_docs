@@ -1,0 +1,35 @@
+@startuml pakiety-splittrip
+skinparam shadowing false
+skinparam packageStyle folder
+
+package "ui" as ui {
+  class "Ekrany (Compose), ViewModel" as uic
+}
+package "logic" as logic {
+  class SettlementPlanner
+}
+package "sync" as sync {
+  class SyncTransport
+  class NearbyTransport
+}
+package "data" as data {
+  class "Room: DAO, repozytoria" as datac
+}
+package "domain" as domain {
+  class Trip
+  class Participant
+  class Expense
+  class Share
+  class Payment
+  class LogEvent
+}
+
+ui ..> logic
+ui ..> sync
+ui ..> domain
+logic ..> domain
+logic ..> data
+sync ..> domain
+sync ..> data
+data ..> domain
+@enduml

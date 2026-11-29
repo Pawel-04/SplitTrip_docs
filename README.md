@@ -26,3 +26,9 @@ Dokumentacja systemu **SplitTrip** (aplikacja na Androida do rozliczania wspóln
 2. [Diagram przypadków użycia](docs/02_wymagania/02_diagram_przypadkow_uzycia.md)
 3. [Scenariusze przypadków użycia](docs/02_wymagania/03_scenariusze.md)
 4. [Macierz śledzenia FR ↔ UC](docs/02_wymagania/04_macierz_sledzenia.md)
+
+**Spotkanie 3 – struktura klas**
+1. [Analiza klas](docs/03_projekt/01_analiza_klas.md)
+2. [Diagram klas i opis relacji](docs/03_projekt/02_diagram_klas.md)
+3. [Diagram pakietów](docs/03_projekt/03_diagram_pakietow.md)
+4. [Pokrycie funkcjonalności klasami](docs/03_projekt/04_pokrycie_funkcjonalnosci.md)
