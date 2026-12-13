@@ -1,0 +1,51 @@
+@startuml sekwencja_synchronizacja
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+skinparam maxMessageSize 120
+hide footbox
+
+actor Uczestnik
+participant "Interfejs\nużytkownika" as UI <<komponent>>
+participant "Synchronizacja" as SYNC <<komponent>>
+participant ":NearbyTransport" as NT
+actor "Usługa Nearby" as NEARBY <<system zewnętrzny>>
+participant "Dane lokalne" as DATA <<komponent>>
+participant "Rdzeń" as CORE <<komponent>>
+participant ":LogEvent" as Event
+
+Uczestnik -> UI : wybiera „Synchronizuj”
+UI -> SYNC : synchronize(tripId)
+activate SYNC
+SYNC -> DATA : loadEventsSince(tripId, lastSentId)
+DATA --> SYNC : localEvents
+SYNC -> NT : send(localEvents)
+NT -> NEARBY : connect(inviteCode)
+
+alt połączenie nawiązane
+  NEARBY --> NT : połączono
+  NT -> NEARBY : sendPayload(localEvents)
+  SYNC -> NT : receive()
+  NT -> NEARBY : receivePayload()
+  NEARBY --> NT : dane zdarzeń innych uczestników
+  NT --> SYNC : remoteEvents
+  SYNC -> DATA : appendEvents(tripId, remoteEvents)
+  SYNC -> CORE : applyEvents(tripId, remoteEvents)
+  activate CORE
+  CORE -> DATA : loadTrip(tripId)
+  DATA --> CORE : trip
+  loop dla każdego nowego zdarzenia
+    CORE -> Event : apply(trip)
+  end
+  CORE -> DATA : saveTrip(trip)
+  CORE --> SYNC : gotowe
+  deactivate CORE
+  SYNC --> UI : zsynchronizowano
+  UI --> Uczestnik : „Zsynchronizowano”, godzina ostatniej synchronizacji
+else brak łączności lub odmowa dostępu
+  NEARBY --> NT : błąd połączenia
+  NT --> SYNC : błąd
+  SYNC --> UI : synchronizacja nieudana
+  UI --> Uczestnik : komunikat „Brak łączności”, dane lokalne bez zmian
+end
+deactivate SYNC
+@enduml

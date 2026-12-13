@@ -1,0 +1,36 @@
+@startuml komponenty_splittrip
+skinparam nodesep 90
+
+component "Interfejs użytkownika" as UI
+component "Synchronizacja" as SYNC
+component "Rdzeń:\nwyjazdy i rozliczenia" as CORE
+component "Dane lokalne" as DATA
+database "SQLite (Room)" as DB <<zewnętrzny>>
+component "Nearby Connections\n(Usługi Google Play)" as NEARBY <<system zewnętrzny>>
+
+interface "ISynchronizacja" as IS
+interface "IWyjazdy" as IW
+interface "IRozliczenia" as IR
+interface "IRepozytorium" as IREPO
+interface "INearby" as IN
+
+' interfejsy dostarczane (nad dostawcą)
+SYNC -up- IS
+CORE -up- IW
+CORE -up- IR
+DATA -up- IREPO
+NEARBY -up- IN
+
+' interfejsy wymagane (gniazda)
+UI -down-( IS
+UI -down-( IW
+UI -down-( IR
+SYNC -down-( IW
+CORE -down-( IREPO
+SYNC -down-( IREPO
+SYNC -right-( IN
+
+DATA -down-> DB : zapis i odczyt
+
+SYNC -[hidden]right- CORE
+@enduml

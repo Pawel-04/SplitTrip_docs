@@ -1,0 +1,33 @@
+@startuml sekwencja_dodaj_wydatek
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+skinparam maxMessageSize 150
+hide footbox
+
+actor Uczestnik
+participant "Interfejs użytkownika" as UI <<komponent>>
+participant "Rdzeń" as CORE <<komponent>>
+participant "Dane lokalne" as DATA <<komponent>>
+participant ":Trip" as Trip
+participant ":Expense" as Expense
+participant ":LogEvent" as Event
+
+Uczestnik -> UI : zatwierdza formularz wydatku
+UI -> CORE : addExpense(tripId, description, amountCents, payerId, participantIds)
+activate CORE
+CORE -> DATA : loadTrip(tripId)
+DATA --> CORE : trip
+CORE -> Trip : isClosed()
+Trip --> CORE : false
+create Expense
+CORE -> Expense : <<create>>
+CORE -> Expense : splitEqually(participantIds)
+Expense --> CORE : udziały (Share) w groszach
+create Event
+CORE -> Event : <<create>> (EXPENSE_ADDED)
+CORE -> DATA : saveExpense(expense)
+CORE -> DATA : appendEvent(event)
+CORE --> UI : expense
+deactivate CORE
+UI --> Uczestnik : wydatek na liście, salda zaktualizowane
+@enduml

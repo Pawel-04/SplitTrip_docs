@@ -1,0 +1,40 @@
+@startuml sekwencja_plan_rozliczen
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+skinparam maxMessageSize 150
+hide footbox
+
+actor Uczestnik
+participant "Interfejs użytkownika" as UI <<komponent>>
+participant "Rdzeń" as CORE <<komponent>>
+participant "Dane lokalne" as DATA <<komponent>>
+participant ":SettlementPlanner" as Planner
+
+Uczestnik -> UI : wybiera „Rozliczenie”
+UI -> CORE : getTransferPlan(tripId)
+activate CORE
+CORE -> DATA : loadTrip(tripId)
+DATA --> CORE : trip
+CORE -> Planner : calculateBalances(trip)
+Planner --> CORE : balances
+
+alt brak wydatków lub wszystkie salda równe zero
+  CORE --> UI : pusty plan
+  UI --> Uczestnik : komunikat „Wszyscy są rozliczeni”
+else są salda niezerowe
+  CORE -> Planner : planTransfers(balances)
+  Planner --> CORE : transfers (maks. n − 1)
+  CORE --> UI : plan rozliczeń
+  deactivate CORE
+  UI --> Uczestnik : lista przelewów
+  opt Uczestnik wybiera „Udostępnij podsumowanie”
+    UI -> CORE : getSummary(tripId)
+    activate CORE
+    CORE -> Planner : formatSummary(trip, transfers)
+    Planner --> CORE : tekst podsumowania
+    CORE --> UI : tekst
+    deactivate CORE
+    UI --> Uczestnik : okno udostępniania systemu
+  end
+end
+@enduml
