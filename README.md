@@ -32,3 +32,8 @@ Dokumentacja systemu **SplitTrip** (aplikacja na Androida do rozliczania wspóln
 2. [Diagram klas i opis relacji](docs/03_projekt/02_diagram_klas.md)
 3. [Diagram pakietów](docs/03_projekt/03_diagram_pakietow.md)
 4. [Pokrycie funkcjonalności klasami](docs/03_projekt/04_pokrycie_funkcjonalnosci.md)
+
+**Spotkanie 4 – komponenty i sekwencje**
+1. [Komponenty i interfejsy](docs/03_projekt/05_komponenty.md)
+2. [Diagramy sekwencji](docs/03_projekt/06_sekwencje.md)
+3. [Weryfikacja spójności](docs/03_projekt/07_spojnosc.md)
